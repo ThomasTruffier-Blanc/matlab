@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revision SAE22 - Partie 3 MATLAB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="Retour a l'accueil">
+      <span class="brand-mark">S3</span>
+      <span>
+        <strong>SAE22 Partie 3</strong>
+        <small>MATLAB, signal, spectre</small>
+      </span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#general">General</a>
+      <a href="#question-par-question">Q par Q</a>
+      <a href="#code">Code</a>
+      <a href="#codes-commentes">Codes commentes</a>
+      <a href="#theorie">Theorie</a>
+      <a href="#formules">Formules</a>
+      <a href="#pratique">Pratique</a>
+      <a href="#schemas">Schemas</a>
+      <a href="#questions">Questions</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#revision">Revision</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero section-block">
+      <div class="hero-content">
+        <p class="eyebrow">Controle oral de telecommunications et MATLAB</p>
+        <h1>Comprendre toute la partie 3, ligne par ligne.</h1>
+        <p class="lead">
+          Ce site sert a reviser l'etude de signaux mesures a l'oscilloscope :
+          extraction des donnees, calcul des grandeurs temporelles, spectre FFT,
+          harmoniques, Parseval, et vocabulaire radio utile pour les questions
+          autour des dBm, de la RBW et de la bande occupee.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#code">Etudier le code MATLAB</a>
+          <a class="secondary-button" href="#quiz">Faire le mini quiz</a>
+        </div>
+        <div class="hero-metrics" aria-label="Points cles">
+          <div><strong>1 kHz</strong><span>sinus mesure</span></div>
+          <div><strong>100 kHz</strong><span>PWM et harmoniques</span></div>
+          <div><strong>FFT</strong><span>passage au spectre</span></div>
+          <div><strong>Parseval</strong><span>puissance moyenne</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="images/hero.png" alt="Passage d'un chronogramme vers un spectre">
+      </figure>
+    </section>
+
+    <section id="general" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Explication generale</p>
+        <h2>Ce que fait la partie 3</h2>
+        <p>
+          La partie 3 part de signaux reels exportes depuis l'oscilloscope. MATLAB
+          sert ensuite a transformer ces mesures en informations exploitables :
+          frequence, amplitude, valeur moyenne, valeur efficace, spectre et
+          repartition de puissance.
+        </p>
+      </div>
+
+      <div class="grid three">
+        <article class="info-card">
+          <h3>Signal sinusoidal</h3>
+          <p>
+            Le fichier de sinus contient une trace temporelle : une colonne de
+            temps et une colonne de tension. On affiche le signal, on calcule
+            l'echantillonnage, puis on cherche le pic du spectre pour retrouver
+            la frequence fondamentale.
+          </p>
+        </article>
+        <article class="info-card">
+          <h3>Signal PWM</h3>
+          <p>
+            Le PWM est un signal periodique rectangulaire, environ 0-5 V, de
+            frequence 100 kHz et de rapport cyclique 0,2. On calcule sa valeur
+            moyenne, sa valeur efficace, ses harmoniques et une puissance moyenne
+            par Parseval.
+          </p>
+        </article>
+        <article class="info-card">
+          <h3>Spectre radio</h3>
+          <p>
+            Les fichiers de frequence et d'amplitude servent plutot a l'etude
+            d'un canal radio : puissance en fonction de la frequence, lissage,
+            seuil a -20 dB, bande occupee, conversion dBm vers W et puissance
+            totale du canal.
+          </p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <h3>Point a dire si le professeur insiste</h3>
+        <p>
+          Dans le sujet SAE22, la partie 3 officielle correspond a l'etude d'un
+          signal temporel : sinus, PWM, FFT, harmoniques et Parseval. Les notions
+          dBm, RBW, bande occupee et puissance de canal sont dans la partie 4.
+          Comme elles sont proches de l'analyse spectrale, elles sont revisees
+          ici aussi.
+        </p>
+      </div>
+    </section>
+
+    <section id="question-par-question" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Word de reponse</p>
+        <h2>La partie 3 expliquee question par question</h2>
+        <p>
+          Cette section reprend l'ordre du compte rendu Word : acquisition,
+          sinus, spectre, moyenne, valeur efficace, PWM, harmoniques et Parseval.
+          Chaque question est reformulee, corrigee si necessaire, puis expliquee
+          comme tu pourrais le dire devant le professeur.
+        </p>
+      </div>
+      <div id="word-question-list" class="word-question-list"></div>
+    </section>
+
+    <section id="code" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Code MATLAB explique</p>
+        <h2>Ligne par ligne, avec phrase orale</h2>
+        <p>
+          Choisis un script. Chaque bloc reprend les lignes importantes, puis
+          explique le role, l'interet, le resultat, le risque si on supprime la
+          ligne, et une phrase simple a dire a l'oral.
+        </p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Scripts MATLAB">
+        <button class="tab-button active" type="button" data-script="oscillo">oscillo / frequence</button>
+        <button class="tab-button" type="button" data-script="amplitude">amplitude</button>
+        <button class="tab-button" type="button" data-script="valeur">valeur_moy</button>
+        <button class="tab-button" type="button" data-script="fft">code_partie3</button>
+      </div>
+      <div id="script-summary" class="script-summary"></div>
+      <div id="code-explanations" class="code-list"></div>
+    </section>
+
+    <section id="codes-commentes" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Codes complets commentes</p>
+        <h2>Chaque ligne expliquee comme a l'oral</h2>
+        <p>
+          Ici, les scripts sont repris en entier avec une explication precise
+          pour chaque ligne importante. L'objectif est que tu puisses pointer
+          n'importe quelle ligne et expliquer son role simplement devant le
+          professeur.
+        </p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Codes complets commentes">
+        <button class="full-code-tab active" type="button" data-full-code="oscillo">oscillo / frequence</button>
+        <button class="full-code-tab" type="button" data-full-code="amplitude">amplitude</button>
+        <button class="full-code-tab" type="button" data-full-code="valeur">valeur_moy</button>
+        <button class="full-code-tab" type="button" data-full-code="fft">code_partie3</button>
+      </div>
+      <div id="full-code-summary" class="script-summary"></div>
+      <div id="full-code-list" class="full-code-list"></div>
+    </section>
+
+    <section id="theorie" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Theorie a comprendre</p>
+        <h2>Les notions indispensables</h2>
+      </div>
+
+      <div class="definition-grid">
+        <article><h3>Frequence</h3><p>Nombre de periodes par seconde. Unite : hertz. Si un PWM vaut 100 kHz, il se repete 100 000 fois par seconde.</p></article>
+        <article><h3>Amplitude</h3><p>Hauteur du signal. Dans le temps, on parle souvent d'amplitude crete ou crete-a-crete. Dans le spectre, c'est la hauteur d'une raie.</p></article>
+        <article><h3>Puissance</h3><p>Grandeur energetique. Pour une tension, la puissance depend de la resistance : P = Ueff<sup>2</sup>/R.</p></article>
+        <article><h3>Spectre</h3><p>Representation des frequences presentes dans un signal. Un sinus pur donne un pic. Un PWM donne une composante continue et des harmoniques.</p></article>
+        <article><h3>dBm</h3><p>Unite logarithmique de puissance referencee a 1 mW. Elle est pratique pour les grandes variations de puissance, mais on ne l'additionne pas directement.</p></article>
+        <article><h3>Watt</h3><p>Unite lineaire de puissance. Pour calculer une puissance totale, il faut convertir les dBm en watts avant de sommer ou d'integrer.</p></article>
+        <article><h3>Lissage</h3><p>Moyenne locale qui reduit le bruit. Plus K est grand, plus la courbe est propre, mais plus les details fins peuvent disparaitre.</p></article>
+        <article><h3>Bande occupee</h3><p>Largeur de frequence utilisee par un signal selon un critere. Avec le seuil -20 dB, on prend la zone au-dessus de Pmax - 20 dB.</p></article>
+        <article><h3>RBW</h3><p>Resolution BandWidth. C'est la largeur de bande du filtre de mesure d'un analyseur de spectre. Elle permet de passer de W a W/Hz.</p></article>
+        <article><h3>Frequence centrale</h3><p>Frequence autour de laquelle le canal est centre. Pour une transmission radio, c'est souvent proche de la porteuse.</p></article>
+        <article><h3>Pic de puissance</h3><p>Point le plus haut du spectre. Il indique la frequence ou le niveau mesure est maximal.</p></article>
+        <article><h3>Graphe frequentiel</h3><p>L'axe horizontal est la frequence, l'axe vertical est l'amplitude ou la puissance. Les pics sont les composantes principales.</p></article>
+      </div>
+    </section>
+
+    <section id="formules" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Formules importantes</p>
+        <h2>Ce qu'il faut savoir expliquer</h2>
+      </div>
+
+      <div class="formula-grid">
+        <article class="formula-card">
+          <h3>Frequence et periode</h3>
+          <div class="formula">F = 1 / T</div>
+          <p><strong>Variables :</strong> F en Hz, T en secondes.</p>
+          <p><strong>Exemple :</strong> F0 = 100 kHz donc T = 10 us.</p>
+          <p><strong>A quoi ca sert :</strong> retrouver la duree d'une periode pour calculer moyenne et efficace.</p>
+        </article>
+        <article class="formula-card">
+          <h3>Echantillonnage</h3>
+          <div class="formula">Te = t(2) - t(1), fe = 1 / Te</div>
+          <p><strong>Variables :</strong> Te est l'ecart entre deux points, fe est le nombre de points par seconde.</p>
+          <p><strong>Exemple :</strong> Te = 0,2 us donne fe = 5 MHz.</p>
+        </article>
+        <article class="formula-card">
+          <h3>Nombre de points par periode</h3>
+          <div class="formula">M = round(T / Te)</div>
+          <p><strong>Variables :</strong> T est la periode du signal, Te la periode d'echantillonnage.</p>
+          <p><strong>Exemple :</strong> T = 10 us et Te = 0,2 us donnent M = 50.</p>
+        </article>
+        <article class="formula-card">
+          <h3>Valeur moyenne</h3>
+          <div class="formula">ymoy = (Te / T) * sum(y(1:M))</div>
+          <p><strong>Idee :</strong> on approxime l'integrale par une somme de rectangles.</p>
+          <p><strong>PWM ideal :</strong> ymoy = alpha * E.</p>
+        </article>
+        <article class="formula-card">
+          <h3>Valeur efficace</h3>
+          <div class="formula">yeff = sqrt((Te / T) * sum(y(1:M).^2))</div>
+          <p><strong>Idee :</strong> on moyenne le carre du signal, puis on prend la racine.</p>
+          <p><strong>PWM ideal :</strong> yeff = E * sqrt(alpha).</p>
+        </article>
+        <article class="formula-card">
+          <h3>Pas frequentiel</h3>
+          <div class="formula">df = fe / Ns</div>
+          <p><strong>Variables :</strong> df est l'ecart entre deux cases du spectre.</p>
+          <p><strong>Exemple :</strong> fe = 5 MHz et Ns = 1000 donnent df = 5 kHz.</p>
+        </article>
+        <article class="formula-card">
+          <h3>Parseval</h3>
+          <div class="formula">P = C<sup>2</sup> + 0.5 * sum(A.^2)</div>
+          <p><strong>Variables :</strong> C est la composante continue, A contient les amplitudes harmoniques.</p>
+          <p><strong>Attention :</strong> pour une tension, ce resultat est en V<sup>2</sup> sans resistance.</p>
+        </article>
+        <article class="formula-card">
+          <h3>dBm vers Watt</h3>
+          <div class="formula">PW = 10.^((PdBm - 30) / 10)</div>
+          <p><strong>Pourquoi :</strong> les dBm sont logarithmiques. Les watts sont lineaires.</p>
+          <p><strong>Exemple :</strong> 0 dBm = 1 mW = 0,001 W.</p>
+        </article>
+        <article class="formula-card">
+          <h3>Puissance du canal</h3>
+          <div class="formula">Pcanal = trapz(f, DSP)</div>
+          <p><strong>Variables :</strong> DSP en W/Hz, f en Hz.</p>
+          <p><strong>Idee :</strong> on integre la densite spectrale sur la bande du canal.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pratique" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Ce que le code fait en pratique</p>
+        <h2>Du fichier de mesure au resultat interpretable</h2>
+      </div>
+      <div class="process">
+        <article><span>1</span><h3>Charger</h3><p>`load` importe les donnees exportees depuis l'oscilloscope. Les fichiers contiennent generalement le temps et la tension.</p></article>
+        <article><span>2</span><h3>Extraire</h3><p>On separe la colonne du temps et la colonne du signal : `t = data(:,1)` et `y = data(:,2)`.</p></article>
+        <article><span>3</span><h3>Nettoyer</h3><p>Les vecteurs sont mis en colonne, puis `isfinite` supprime les valeurs invalides comme `NaN` ou `Inf`.</p></article>
+        <article><span>4</span><h3>Mesurer</h3><p>On calcule `Ns`, `Te`, `fe`, puis le nombre d'echantillons par periode `M`.</p></article>
+        <article><span>5</span><h3>Calculer</h3><p>La moyenne et la valeur efficace sont calculees sur une periode avec la methode des rectangles.</p></article>
+        <article><span>6</span><h3>Transformer</h3><p>La FFT transforme le signal temporel en spectre. On voit les pics de frequence et les harmoniques.</p></article>
+        <article><span>7</span><h3>Interpreter</h3><p>Le pic a 0 Hz est la composante continue. Le pic a F0 est le fondamental. Les autres pics sont les harmoniques.</p></article>
+        <article><span>8</span><h3>Verifier</h3><p>Parseval permet de comparer la puissance moyenne obtenue dans le spectre avec la valeur efficace temporelle.</p></article>
+      </div>
+
+      <div class="note-grid">
+        <div class="note">
+          <h3>Frequence du maximum</h3>
+          <p>`[X0, indice] = max(X)` donne la hauteur du plus grand pic et sa position. Ensuite `F0 = f(indice)` donne la frequence associee.</p>
+        </div>
+        <div class="note">
+          <h3>Bande occupee</h3>
+          <p>Pour un canal radio, on prend `Pmax`, on calcule `seuil = Pmax - 20`, puis `find` recupere les frequences au-dessus du seuil.</p>
+        </div>
+        <div class="note">
+          <h3>Puissance du canal</h3>
+          <p>On convertit `PdBm` en watts, on divise par la RBW pour obtenir la DSP, puis on integre avec `trapz`.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="schemas" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Images et schemas</p>
+        <h2>Visualiser les idees importantes</h2>
+      </div>
+      <div class="image-grid">
+        <figure><img src="images/spectre.png" alt="Schema d'un spectre avec fondamental et harmoniques"><figcaption>spectre.png : les pics indiquent les frequences presentes.</figcaption></figure>
+        <figure><img src="images/seuil_20db.png" alt="Schema du seuil a moins 20 dB"><figcaption>seuil_20db.png : seuil place 20 dB sous le maximum.</figcaption></figure>
+        <figure><img src="images/bande_occupee.png" alt="Schema de la bande occupee"><figcaption>bande_occupee.png : largeur entre fmin et fmax.</figcaption></figure>
+        <figure><img src="images/lissage.png" alt="Schema du lissage par moyenne glissante"><figcaption>lissage.png : le bruit diminue, l'enveloppe devient plus lisible.</figcaption></figure>
+        <figure><img src="images/conversion_dbm_watt.png" alt="Schema de conversion dBm vers watt"><figcaption>conversion_dbm_watt.png : conversion necessaire avant une somme de puissance.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="questions" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Questions possibles du professeur</p>
+        <h2>Reponses courtes et precises</h2>
+      </div>
+      <div id="qa-list" class="qa-list"></div>
+    </section>
+
+    <section id="reponses" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Reponses courtes a apprendre</p>
+        <h2>Phrases utiles pour l'oral</h2>
+      </div>
+      <div class="short-answer-grid">
+        <p>Je charge les donnees mesurees a l'oscilloscope avec `load`.</p>
+        <p>Je separe le temps et la tension pour pouvoir tracer et calculer.</p>
+        <p>`Te` est le temps entre deux echantillons, `fe` est son inverse.</p>
+        <p>Le spectre montre les frequences presentes dans le signal.</p>
+        <p>Le plus grand pic du sinus donne la frequence fondamentale.</p>
+        <p>Un PWM contient une composante continue et des harmoniques.</p>
+        <p>La composante continue correspond a la valeur moyenne du signal.</p>
+        <p>La valeur efficace mesure l'effet energetique equivalent.</p>
+        <p>Parseval permet de verifier la coherence entre temps et frequence.</p>
+        <p>On convertit les dBm en watts avant de sommer des puissances.</p>
+        <p>La RBW sert a passer d'une puissance mesuree a une densite spectrale.</p>
+        <p>La bande occupee est la largeur de frequence au-dessus du seuil choisi.</p>
+      </div>
+    </section>
+
+    <section id="erreurs" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Erreurs a eviter</p>
+        <h2>Les confusions classiques</h2>
+      </div>
+      <div class="warning-grid">
+        <article><h3>Frequence et amplitude</h3><p>La frequence est sur l'axe horizontal du spectre. L'amplitude ou la puissance est sur l'axe vertical.</p></article>
+        <article><h3>dBm et Watt</h3><p>Le dBm est logarithmique, le watt est lineaire. On ne somme pas directement des dBm.</p></article>
+        <article><h3>Puissance max et puissance totale</h3><p>La puissance max est un point. La puissance totale est une somme ou une integrale sur une bande.</p></article>
+        <article><h3>RBW oubliee</h3><p>Sans RBW, la DSP est mal expliquee. DSP = puissance par point divisee par largeur de resolution.</p></article>
+        <article><h3>Seuil -20 dB</h3><p>Ce n'est pas -20 dBm absolu. C'est 20 dB sous le maximum mesure.</p></article>
+        <article><h3>Lissage</h3><p>Le lissage ne cree pas un nouveau signal. Il reduit le bruit, mais peut masquer des details.</p></article>
+        <article><h3>Frequence centrale et largeur de bande</h3><p>La frequence centrale situe le canal. La largeur de bande mesure l'etendue du canal.</p></article>
+        <article><h3>Parseval en watts</h3><p>Avec une tension seule, Parseval donne une grandeur en V². Pour des watts, il faut connaitre la resistance.</p></article>
+      </div>
+    </section>
+
+    <section id="quiz" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Mini quiz</p>
+        <h2>Test rapide avant l'oral</h2>
+      </div>
+      <div class="quiz-shell">
+        <div id="quiz-progress" class="quiz-progress"></div>
+        <h3 id="quiz-question"></h3>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+        <div class="quiz-actions">
+          <button id="next-question" type="button" class="primary-button">Question suivante</button>
+          <button id="restart-quiz" type="button" class="secondary-button">Recommencer</button>
+        </div>
+        <div id="quiz-score" class="quiz-score"></div>
+      </div>
+    </section>
+
+    <section id="revision" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Mode revision rapide</p>
+        <h2>La fiche a relire juste avant de passer</h2>
+      </div>
+      <div class="revision-grid">
+        <article>
+          <h3>Definitions essentielles</h3>
+          <ul>
+            <li>Spectre : representation des composantes frequentielles.</li>
+            <li>Fondamental : frequence principale d'un signal periodique.</li>
+            <li>Harmonique : multiple entier du fondamental.</li>
+            <li>Valeur efficace : valeur continue equivalente en effet energetique.</li>
+            <li>Composante continue : valeur moyenne, situee a 0 Hz.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Formules a retenir</h3>
+          <ul>
+            <li>Te = t(2) - t(1)</li>
+            <li>fe = 1 / Te</li>
+            <li>M = round(T / Te)</li>
+            <li>ymoy = (Te / T) * sum(y(1:M))</li>
+            <li>yeff = sqrt((Te / T) * sum(y(1:M).^2))</li>
+            <li>PW = 10.^((PdBm - 30)/10)</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Etapes du code</h3>
+          <ol>
+            <li>Nettoyer MATLAB : `clear`, `close`, `clc`.</li>
+            <li>Charger le fichier `.mat`.</li>
+            <li>Extraire temps et signal.</li>
+            <li>Calculer `Ns`, `Te`, `fe`.</li>
+            <li>Calculer moyenne et efficace.</li>
+            <li>Calculer FFT et spectre.</li>
+            <li>Identifier fondamental et harmoniques.</li>
+            <li>Comparer theorie et mesure.</li>
+          </ol>
+        </article>
+        <article>
+          <h3>Phrases importantes</h3>
+          <ul>
+            <li>"Le spectre me permet de voir les frequences du signal."</li>
+            <li>"La composante continue est egale a la valeur moyenne."</li>
+            <li>"Les harmoniques du PWM sont aux multiples de 100 kHz."</li>
+            <li>"Le lissage reduit le bruit mais ne doit pas deformer le signal."</li>
+            <li>"Je convertis les dBm en watts pour calculer une puissance totale."</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="conclusion" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Conclusion orale</p>
+        <h2>Phrase de fin possible</h2>
+      </div>
+      <blockquote class="oral-conclusion">
+        Pour conclure, cette partie m'a permis de partir de mesures reelles
+        exportees depuis l'oscilloscope et de les analyser avec MATLAB. Pour le
+        sinus, je retrouve la frequence fondamentale avec le spectre. Pour le
+        PWM, je calcule la valeur moyenne, la valeur efficace, la composante
+        continue et les harmoniques. Enfin, avec Parseval, je verifie la
+        coherence entre l'analyse temporelle et l'analyse frequentielle.
+      </blockquote>
+    </section>
+  </main>
+
+  <button class="back-top" type="button" aria-label="Retour en haut">Haut</button>
+  <script src="script.js"></script>
+</body>
+</html>
